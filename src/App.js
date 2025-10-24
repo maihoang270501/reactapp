@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+// src/App.js
+import React, { useState } from 'react';
+import NavBar from './components/NavBar';
+import QuestionCard from './components/QuestionCard';
 
-function App() {
+const App = () => {
+  const [selectedAnswer, setSelectedAnswer] = useState(null);
+
+  const question = "What is the capital of France?";
+  const choices = ["Paris", "London", "Rome", "Berlin"];
+
+  const handleChoiceSelect = (choice) => {
+    setSelectedAnswer(choice);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <NavBar />
+      <QuestionCard 
+        question={question}
+        choices={choices}
+        onChoiceSelect={handleChoiceSelect}
+      />
+      {selectedAnswer && <p>You selected: {selectedAnswer}</p>}
     </div>
   );
-}
+};
 
 export default App;
