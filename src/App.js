@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import NavBar from './components/NavBar';
 import QuestionCard from './components/QuestionCard';
+import ResultCard from './components/ResultCard';
 
 const App = () => {
   const [selectedAnswer, setSelectedAnswer] = useState(null);
@@ -21,7 +22,7 @@ const App = () => {
         choices={choices}
         onChoiceSelect={handleChoiceSelect}
       />
-      {selectedAnswer && <p>You selected: {selectedAnswer}</p>}
+      {selectedAnswer && <ResultCard answer={selectedAnswer} />}
     </div>
   );
 };
